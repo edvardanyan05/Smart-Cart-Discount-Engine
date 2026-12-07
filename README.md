@@ -32,6 +32,29 @@ The script prints formatted reports for seven scenarios and checks every
 expected number. It exits with code `0` when all checks pass and `1`
 otherwise, so it can also be used in CI.
 
+## Desktop interface
+
+```bash
+python gui.py
+```
+
+or double-click `gui.pyw` on Windows to open the window without a console.
+The GUI uses Tkinter, which ships with Python, so nothing has to be installed.
+
+- **Catalogue**: pick a product and a quantity, then press *Add to Cart*
+  (or double-click the product).
+- **Cart**: remove one unit, remove a line, clear the cart or reload the
+  sample cart. The subtotal updates as you go.
+- **Discount Rules**: click the box in the *On* column to switch a rule on
+  or off. *New Rule...* creates a percentage or threshold rule through
+  `DiscountFactory`; *Delete Rule* and *Reset Rules* manage the list.
+- **Result**: every change re-runs `DiscountProcessor` and shows each rule's
+  status (applied, skipped or N/A), the reason, the children of composite
+  rules, and the subtotal, total discount and final price.
+
+`gui.py` is only a presentation layer. Like `main.py`, it uses the classes in
+`src/` without changing them.
+
 ## How discounts are applied
 
 1. Each rule computes its discount for the cart, never more than the subtotal.
@@ -60,7 +83,8 @@ decides how the processor treats the group as a whole.
 ## SOLID
 
 - **S**: Models store data, rules calculate discounts, the factory builds
-  rules, the processor applies them, and `main.py` handles presentation.
+  rules, the processor applies them, and `main.py` (console) and `gui.py`
+  (desktop window) handle presentation.
 - **O**: New rule types plug in through `DiscountFactory.register()`
   without editing existing code (`main.py` registers a `FreeShippingDiscount`).
 - **L**: Every rule, including composites, can be used wherever an
